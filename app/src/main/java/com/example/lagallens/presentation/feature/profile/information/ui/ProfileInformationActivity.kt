@@ -41,10 +41,8 @@ class ProfileInformationActivity : AppCompatActivity() {
         bindCard(binding.privacyOcr, R.string.privacy_ocr_title, R.string.privacy_ocr_body)
         bindCard(binding.privacyStorage, R.string.privacy_storage_title, R.string.privacy_storage_body)
         bindCard(binding.privacySecurity, R.string.privacy_security_title, R.string.privacy_security_body)
-        bindCard(binding.privacyRights, R.string.privacy_rights_title, R.string.privacy_rights_body)
         bindCard(binding.privacySafety, R.string.privacy_safety_title, R.string.privacy_safety_body)
         binding.privacySafety.root.setBackgroundResource(R.drawable.bg_compare_notice)
-        bindCard(binding.privacyPolicy, R.string.privacy_policy_title, R.string.privacy_policy_body)
     }
 
     private fun bindCard(binding: ItemInformationCardBinding, title: Int, body: Int) {

@@ -18,19 +18,16 @@
             </LinearLayout>
             <LinearLayout android:id="@+id/informationPrivacy" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-                    <ImageView android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:background="@drawable/bg_compare_notice" android:contentDescription="@null" android:padding="@dimen/dp_12" android:src="@drawable/ic_profile_shield" />
+                    <ImageView android:layout_width="@dimen/dp_48" android:layout_height="@dimen/dp_48" android:background="@drawable/bg_compare_notice" android:contentDescription="@null" android:padding="@dimen/dp_12" android:src="@drawable/ic_shield_check" app:tint="@color/ocr_saved_teal" />
                     <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/dp_12" android:layout_weight="1" android:orientation="vertical">
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/privacy_intro_title" android:textColor="@color/legal_lens_primary" android:textSize="@dimen/sp_18" android:textStyle="bold" />
                         <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_4" android:text="@string/privacy_intro_subtitle" android:textColor="@color/legal_lens_secondary_text" android:textSize="@dimen/sp_12" />
                     </LinearLayout>
                 </LinearLayout>
-                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_16" android:background="@drawable/bg_compare_warning" android:padding="@dimen/dp_12" android:text="@string/privacy_notice" android:textColor="@color/legal_lens_secondary_text" android:textSize="@dimen/sp_12" />
                 <include android:id="@+id/privacyOcr" layout="@layout/item_information_card" />
                 <include android:id="@+id/privacyStorage" layout="@layout/item_information_card" />
                 <include android:id="@+id/privacySecurity" layout="@layout/item_information_card" />
-                <include android:id="@+id/privacyRights" layout="@layout/item_information_card" />
                 <include android:id="@+id/privacySafety" layout="@layout/item_information_card" />
-                <include android:id="@+id/privacyPolicy" layout="@layout/item_information_card" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
