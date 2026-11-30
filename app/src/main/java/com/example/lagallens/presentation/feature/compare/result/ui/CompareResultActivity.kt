@@ -263,6 +263,7 @@ class CompareResultActivity : AppCompatActivity() {
     }
 
     @StringRes private fun riskLabel(risk: EmploymentContractRisk) = when (risk) {
+        EmploymentContractRisk.VERY_LOW -> R.string.contract_very_low_risk
         EmploymentContractRisk.LOW -> R.string.contract_low_risk
         EmploymentContractRisk.MEDIUM -> R.string.contract_medium_risk
         EmploymentContractRisk.HIGH, EmploymentContractRisk.CRITICAL -> R.string.contract_high_risk
@@ -270,7 +271,7 @@ class CompareResultActivity : AppCompatActivity() {
     }
 
     @ColorRes private fun riskColor(risk: EmploymentContractRisk) = when (risk) {
-        EmploymentContractRisk.LOW -> R.color.contract_complete
+        EmploymentContractRisk.VERY_LOW, EmploymentContractRisk.LOW -> R.color.contract_complete
         EmploymentContractRisk.MEDIUM -> R.color.contract_pending
         EmploymentContractRisk.HIGH, EmploymentContractRisk.CRITICAL -> R.color.contract_risk_high
         EmploymentContractRisk.NOT_ANALYZED -> R.color.legal_lens_secondary_text

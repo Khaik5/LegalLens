@@ -25,7 +25,8 @@ fun EmploymentContract.toContractListItem(subtitle: String): ContractListItem {
         EmploymentContractStatus.PENDING_REVIEW -> ContractProcessingStatus.PENDING_REVIEW
     }
     val riskLevel = when (risk) {
-        EmploymentContractRisk.LOW -> ContractRiskLevel.LOW
+        // The list filter keeps three levels; VERY_LOW only changes the label below.
+        EmploymentContractRisk.VERY_LOW, EmploymentContractRisk.LOW -> ContractRiskLevel.LOW
         EmploymentContractRisk.MEDIUM -> ContractRiskLevel.MEDIUM
         EmploymentContractRisk.HIGH -> ContractRiskLevel.HIGH
         EmploymentContractRisk.CRITICAL -> ContractRiskLevel.CRITICAL
@@ -38,7 +39,7 @@ fun EmploymentContract.toContractListItem(subtitle: String): ContractListItem {
         ContractProcessingStatus.PENDING_REVIEW -> R.string.contract_pending_review_status
     }
     val riskRes = when (riskLevel) {
-        ContractRiskLevel.LOW -> R.string.contract_low_risk
+        ContractRiskLevel.LOW -> if (risk == EmploymentContractRisk.VERY_LOW) R.string.contract_very_low_risk else R.string.contract_low_risk
         ContractRiskLevel.MEDIUM -> R.string.contract_medium_risk
         ContractRiskLevel.HIGH, ContractRiskLevel.CRITICAL -> R.string.contract_high_risk
         ContractRiskLevel.NOT_ANALYZED -> R.string.contract_not_analyzed_risk

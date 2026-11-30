@@ -78,7 +78,8 @@ private fun String?.toChangeType() = when (this?.uppercase()) {
 }
 
 private fun String?.toRisk() = when (this?.uppercase()) {
-    "VERY_LOW", "LOW" -> EmploymentContractRisk.LOW
+    "VERY_LOW" -> EmploymentContractRisk.VERY_LOW
+    "LOW" -> EmploymentContractRisk.LOW
     "MEDIUM" -> EmploymentContractRisk.MEDIUM
     "HIGH" -> EmploymentContractRisk.HIGH
     "CRITICAL" -> EmploymentContractRisk.CRITICAL

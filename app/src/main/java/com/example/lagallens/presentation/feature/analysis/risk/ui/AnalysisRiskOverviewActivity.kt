@@ -82,7 +82,7 @@ class AnalysisRiskOverviewActivity : com.example.lagallens.presentation.feature.
         analysisRiskOverviewScoreRing.progressTintList = null
         analysisRiskOverviewSeverity.visibility = if (state.highestSeverity == null) android.view.View.GONE else android.view.View.VISIBLE
         state.highestSeverity?.let { level ->
-            analysisRiskOverviewSeverity.setText(level.labelRes)
+            analysisRiskOverviewSeverity.setText(if (state.isVeryLow && level == com.example.lagallens.presentation.feature.analysis.risk.findings.model.AnalysisRiskSeverity.LOW) R.string.analysis_severity_very_low else level.labelRes)
             analysisRiskOverviewSeverity.setTextColor(getColor(level.labelColorRes))
             analysisRiskOverviewScoreRing.progressTintList =
                 android.content.res.ColorStateList.valueOf(getColor(level.labelColorRes))

@@ -63,6 +63,7 @@ class AnalysisResultViewModel(
                         documentMetadata = documentMetadata,
                         score = overview.score,
                         severity = overview.severity,
+                        isVeryLow = overview.isVeryLow,
                         keyFactsCount = overview.keyFactsCount,
                         riskCount = overview.riskCount,
                         referenceCount = overview.referenceCount,

@@ -44,7 +44,8 @@ object AnalysisResultMapper {
             keyFactsCount = overview.keyFactsCount ?: response.keyFacts.orEmpty().size,
             riskCount = overview.riskCount ?: response.findings.orEmpty().size,
             referenceCount = overview.referenceCount ?: response.citations.orEmpty().size,
-            severity = overview.overallRiskLevel?.let(::severity)
+            severity = overview.overallRiskLevel?.let(::severity),
+            isVeryLow = overview.overallRiskLevel?.uppercase() == "VERY_LOW"
         )
     }
 

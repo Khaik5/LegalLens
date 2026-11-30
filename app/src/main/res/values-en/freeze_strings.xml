@@ -12,6 +12,7 @@
     <string name="freeze_severity_high">High</string>
     <string name="freeze_severity_medium">Medium</string>
     <string name="freeze_severity_low">Low</string>
+    <string name="analysis_severity_very_low">Very low</string>
     <string name="credit_history_analysis_unlock">Analysis result unlock</string>
     <string name="credit_history_credit_adjustment">Credit added</string>
     <string name="credit_history_purchase">Credit top-up</string>

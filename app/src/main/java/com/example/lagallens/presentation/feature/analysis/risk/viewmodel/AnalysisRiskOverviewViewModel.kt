@@ -36,6 +36,7 @@ class AnalysisRiskOverviewViewModel : ViewModel() {
         val serverSeverity = identity.overview?.severity?.let { AnalysisRiskSeverity.valueOf(it.name) }
         _uiState.update { it.copy(score = identity.overview?.score?.takeIf { score -> score in 0..100 },
             highestSeverity = serverSeverity ?: AnalysisRiskSeverity.entries.firstOrNull { level -> level in findings },
+            isVeryLow = identity.overview?.isVeryLow == true,
             highRiskCount = findings.count { it == AnalysisRiskSeverity.HIGH },
             mediumRiskCount = findings.count { it == AnalysisRiskSeverity.MEDIUM },
             lowRiskCount = findings.count { it == AnalysisRiskSeverity.LOW },

@@ -124,7 +124,8 @@ class AnalysisResultActivity : com.example.lagallens.presentation.feature.analys
             analysisResultSeverity.setText(when (severity) {
                 com.example.lagallens.domain.model.analysis.AnalysisSeverity.HIGH -> R.string.freeze_severity_high
                 com.example.lagallens.domain.model.analysis.AnalysisSeverity.MEDIUM -> R.string.freeze_severity_medium
-                com.example.lagallens.domain.model.analysis.AnalysisSeverity.LOW -> R.string.freeze_severity_low
+                com.example.lagallens.domain.model.analysis.AnalysisSeverity.LOW ->
+                    if (state.isVeryLow) R.string.analysis_severity_very_low else R.string.freeze_severity_low
             })
             val severityColor = androidx.core.content.ContextCompat.getColor(this@AnalysisResultActivity,
                 when (severity) {

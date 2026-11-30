@@ -242,6 +242,7 @@
     <string name="contract_draft_status">Draft</string>
     <string name="contract_pending_review_status">Pending review</string>
     <string name="contract_low_risk">Risk: Low</string>
+    <string name="contract_very_low_risk">Risk: Very low</string>
     <string name="contract_high_risk">Risk: High</string>
     <string name="contract_not_analyzed_risk">Risk: Not analysed</string>
     <string name="contract_view_detail">View details ›</string>
