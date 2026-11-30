@@ -5,6 +5,8 @@ data class AnalysisRiskOverviewUiState(
     val documentMetadata: String = "",
     val score: Int? = null,
     val highestSeverity: com.example.lagallens.presentation.feature.analysis.risk.findings.model.AnalysisRiskSeverity? = null,
+    /** The overall level from the backend is VERY_LOW, shown as such although findings use three levels. */
+    val isVeryLow: Boolean = false,
     val highRiskCount: Int = 0,
     val mediumRiskCount: Int = 0,
     val lowRiskCount: Int = 0,

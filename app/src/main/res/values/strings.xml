@@ -284,6 +284,7 @@
     <string name="contract_draft_status">Nháp</string>
     <string name="contract_pending_review_status">Chờ rà soát</string>
     <string name="contract_low_risk">Rủi ro: Thấp</string>
+    <string name="contract_very_low_risk">Rủi ro: Rất thấp</string>
     <string name="contract_medium_risk">Rủi ro: Trung bình</string>
     <string name="contract_high_risk">Rủi ro: Cao</string>
     <string name="contract_not_analyzed_risk">Rủi ro: Chưa phân tích</string>

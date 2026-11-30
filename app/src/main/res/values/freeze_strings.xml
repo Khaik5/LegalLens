@@ -12,6 +12,7 @@
     <string name="freeze_severity_high">Cao</string>
     <string name="freeze_severity_medium">Trung bình</string>
     <string name="freeze_severity_low">Thấp</string>
+    <string name="analysis_severity_very_low">Rất thấp</string>
     <string name="credit_history_analysis_unlock">Mở khóa kết quả phân tích</string>
     <string name="credit_history_credit_adjustment">Cộng Credit</string>
     <string name="credit_history_purchase">Nạp Credit</string>

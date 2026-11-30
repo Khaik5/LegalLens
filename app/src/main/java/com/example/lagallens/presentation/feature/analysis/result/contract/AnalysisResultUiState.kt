@@ -7,6 +7,7 @@ data class AnalysisResultUiState(
     val documentMetadata: String = "",
     val score: Int = 0,
     val severity: com.example.lagallens.domain.model.analysis.AnalysisSeverity? = null,
+    val isVeryLow: Boolean = false,
     val keyFactsCount: Int = 0,
     val riskCount: Int = 0,
     val referenceCount: Int = 0,
