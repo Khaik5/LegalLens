@@ -22,3 +22,15 @@ replay_pid*.log
 # Local design references and test reports
 /.figma-reference/
 /test-reports/
+
+# AI agent / local project notes
+AGENTS.md
+AGENTS_EN.md
+CLAUDE.md
+PROJECT_MEMO.md
+.codexignore
+.cursor/
+.claude/
+.playwright-mcp/
+docs/
+LEGAL_LENS_*.md
