@@ -386,7 +386,7 @@
     <string name="analysis_result_risks">Risks</string>
     <string name="analysis_result_references">References</string>
     <string name="analysis_result_summary_title">Summary</string>
-    <string name="analysis_result_summary_description">Overview of the main clauses</string>
+    <string name="analysis_result_summary_description">What the contract says</string>
     <string name="analysis_result_important_information_title">Important information</string>
     <string name="analysis_result_important_information_description">Salary, probation, term...</string>
     <string name="analysis_result_parties_title">Parties</string>
@@ -539,6 +539,7 @@
     <string name="chatbot_answer_pending">Your question was sent but has no answer yet. Check again in a few minutes.</string>
     <string name="chatbot_answer_check_again">Check again</string>
     <string name="chatbot_answer_checking">Checking…</string>
+    <string name="chatbot_answer_typing">LegalLens is writing a reply</string>
     <string name="analysis_ai_unavailable">AI analysis is not available yet. Please try again later.</string>
     <string name="chatbot_new_chat_question_description">Ask about the original contract.</string>
     <string name="chatbot_answer_failed">The answer could not be created. Please try again.</string>
@@ -668,8 +669,8 @@
     <string name="contract_detail_title">Contract details</string>
     <string name="contract_detail_back_description">Back to contract list</string>
     <string name="contract_detail_assistant_title">AI assistant features</string>
-    <string name="contract_detail_view_document">View document</string>
-    <string name="contract_detail_ocr_text">Text OCR</string>
+    <string name="contract_detail_view_document">View original</string>
+    <string name="contract_detail_ocr_text">Document text</string>
     <string name="contract_detail_analyze">AI analysis</string>
     <string name="contract_detail_chat">AI chat</string>
     <string name="contract_detail_compare">Compare contracts</string>
@@ -806,7 +807,8 @@
     <string name="unlock_success_description">You have unlocked the full analysis. This result can be reviewed at any time.</string>
     <string name="unlock_success_view_result">View result</string>
     <string name="ocr_review_title">OCR results need review</string>
-    <string name="ocr_review_title_confident">Review OCR results</string>
+    <string name="ocr_review_title_confident">Review the content</string>
+    <string name="ocr_review_alert_text_layer">Text read directly from the file — you can still review it</string>
     <string name="ocr_review_section_title">FLAGGED TEXT SECTIONS</string>
     <string name="ocr_review_recognized_text">Recognised text: %1$s</string>
     <string name="ocr_review_confirm">Confirm &amp; finish</string>
@@ -828,7 +830,7 @@
     <string name="ocr_review_italic_content_description">Italicise selected text</string>
     <string name="ocr_review_list_content_description">Add bullet list</string>
     <string name="ocr_review_saved">Edited OCR text saved.</string>
-    <string name="ocr_result_title">OCR results</string>
+    <string name="ocr_result_title">Contract content</string>
     <string name="ocr_result_confidence_label">Very high OCR confidence</string>
     <string name="ocr_result_review_confirmed">OCR results confirmed</string>
     <string name="ocr_result_back_content_description">Back</string>

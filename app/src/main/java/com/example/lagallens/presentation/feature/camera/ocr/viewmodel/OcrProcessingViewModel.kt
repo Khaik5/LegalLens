@@ -15,6 +15,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,6 +68,14 @@ class OcrProcessingViewModel(
                 throw cancellation
             } catch (_: Exception) {
                 false
+            }
+            // Recognition can end while the timeline still shows an early step; the rest are ticked off one by one so
+            // the screen reaches the last step before the result opens.
+            if (succeeded) {
+                while (_uiState.value.activeStepId <= OcrProcessingUiState.LAST_STEP_ID) {
+                    _uiState.update { it.withActiveStep(it.activeStepId + 1) }
+                    delay(STEP_FINISH_DELAY_MS)
+                }
             }
             val state = _uiState.value
             _uiEffect.send(
@@ -127,5 +136,6 @@ class OcrProcessingViewModel(
 
     private companion object {
         const val SCANNED_PAGE_MIME_TYPE = "image/jpeg"
+        const val STEP_FINISH_DELAY_MS = 350L
     }
 }

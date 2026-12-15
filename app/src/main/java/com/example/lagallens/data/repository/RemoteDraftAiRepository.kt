@@ -68,13 +68,16 @@ class RemoteDraftAiRepository(
         val created = startJob(scope, jobRequest)
         val job = awaitJob(scope, created.jobId)
         finishRequest(scope, jobRequest)
-        val change = job.changes.orEmpty().firstOrNull()
+        // Every changed paragraph is shown; a removed one has no proposed text (the old fallback showed the whole
+        // draft as its replacement), and no change at all means the draft already met the request.
+        val changes = job.changes.orEmpty()
+        fun List<String?>.joined(separator: String) = mapNotNull { it?.trim()?.takeIf(String::isNotEmpty) }.distinct().joinToString(separator)
         DraftEditProposal(
             proposalId = job.jobId,
-            clauseTitle = change?.clauseTitle.orEmpty(),
-            originalText = change?.originalText.orEmpty(),
-            proposedText = change?.proposedText ?: job.suggestion.orEmpty(),
-            reason = change?.reason.orEmpty()
+            clauseTitle = changes.map { it.clauseTitle }.joined(" · "),
+            originalText = changes.map { it.originalText }.joined("\n\n"),
+            proposedText = changes.map { it.proposedText }.joined("\n\n"),
+            reason = changes.map { it.reason }.joined("\n")
         )
     }
 

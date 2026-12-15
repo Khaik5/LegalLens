@@ -37,7 +37,7 @@
     <string name="chatbot_draft_regeneration_error_body">Kết nối bị gián đoạn. D1 và yêu cầu tạo lại vẫn được giữ nguyên; chưa có D1-R mới.</string>
     <string name="chatbot_draft_regeneration_error_note">Thử lại không làm mất D1 và không ghi đè hợp đồng gốc.</string>
     <string name="chatbot_draft_regeneration_retry">Thử lại</string>
-    <string name="chatbot_draft_return_to_source">Quay lại D1</string>
+    <string name="chatbot_draft_return_to_source">Quay lại bản nháp</string>
     <string name="chatbot_draft_regeneration_success_title">Đã tạo bản nháp D1-R</string>
     <string name="chatbot_draft_regeneration_success_body">Đã tạo bản nháp AI mới, chưa lưu. Bản hiện tại vẫn còn; hợp đồng gốc không thay đổi.</string>
     <string name="chatbot_draft_regeneration_result_name">Hợp đồng lao động · D1-R</string>
@@ -96,10 +96,10 @@ Chưa ký · Cần hoàn thiện và rà soát các trường trong [ngoặc vu�
     <string name="chatbot_draft_manual_saved_note">D1 và hợp đồng gốc không bị thay đổi.</string>
     <string name="chatbot_draft_manual_saved_view">Xem bản M1</string>
     <string name="chatbot_draft_ai_sheet_title">Yêu cầu AI chỉnh sửa</string>
-    <string name="chatbot_draft_ai_document_name">Hợp đồng lao động · D1</string>
-    <string name="chatbot_draft_ai_document_metadata">Bản nháp AI · Chưa lưu</string>
+    <string name="chatbot_draft_ai_document_name">Bản nháp đang xem</string>
+    <string name="chatbot_draft_ai_document_metadata">Bản nháp hợp đồng do AI soạn</string>
     <string name="chatbot_draft_ai_scope_whole">Toàn hợp đồng</string>
-    <string name="chatbot_draft_ai_scope_note_whole">AI sẽ đọc toàn bộ D1 để kiểm tra tính nhất quán và chỉ đề xuất nội dung theo yêu cầu.</string>
+    <string name="chatbot_draft_ai_scope_note_whole">AI sẽ đọc toàn bộ bản nháp để kiểm tra tính nhất quán và chỉ đề xuất nội dung theo yêu cầu.</string>
     <string name="chatbot_draft_ai_scope_note_selected">Chỉ điều khoản đã chọn được đề xuất thay đổi. Các điều khoản khác sẽ được giữ nguyên.</string>
     <string name="chatbot_draft_ai_prompt_label">Bạn muốn thay đổi điều gì?</string>
     <string name="chatbot_draft_ai_prompt_hint">Mô tả nội dung cần chỉnh sửa</string>
@@ -107,7 +107,7 @@ Chưa ký · Cần hoàn thiện và rà soát các trường trong [ngoặc vu�
     <string name="chatbot_draft_ai_suggestion_term">Điều chỉnh thời hạn</string>
     <string name="chatbot_draft_ai_suggestion_payment">Làm rõ thanh toán</string>
     <string name="chatbot_draft_ai_suggestion_payment_request">Làm rõ cách ghi tiền lương và kỳ hạn trả lương. Giữ nguyên các thông tin khác.</string>
-    <string name="chatbot_draft_ai_review_note">AI chỉ tạo đề xuất để bạn xem xét. D1 và hợp đồng gốc không bị thay đổi tự động.</string>
+    <string name="chatbot_draft_ai_review_note">AI chỉ tạo đề xuất để bạn xem xét. Bản nháp hiện tại và hợp đồng gốc không bị thay đổi tự động.</string>
     <string name="chatbot_draft_ai_submit">Gửi yêu cầu chỉnh sửa</string>
     <string name="chatbot_draft_ai_cancel">Quay lại</string>
     <string name="chatbot_draft_ai_sheet_cancel">Hủy</string>
@@ -117,42 +117,40 @@ Chưa ký · Cần hoàn thiện và rà soát các trường trong [ngoặc vu�
     <string name="chatbot_draft_ai_prompt_required">Nhập yêu cầu chỉnh sửa.</string>
     <string name="chatbot_draft_ai_title">Chỉnh sửa bằng AI</string>
     <string name="chatbot_draft_ai_source_metadata">Bản nháp AI</string>
-    <string name="chatbot_draft_ai_source_badge">Nguồn: %1$s · Chưa lưu</string>
+    <string name="chatbot_draft_ai_source_badge">Nguồn: bản nháp đang xem</string>
     <string name="chatbot_draft_ai_request_label_selected">Yêu cầu · Điều khoản đã chọn</string>
     <string name="chatbot_draft_ai_request_label_whole">Yêu cầu · Toàn hợp đồng</string>
     <string name="chatbot_draft_ai_loading_title">AI đang soạn đề xuất</string>
-    <string name="chatbot_draft_ai_loading_body">Đang đọc D1 và chuẩn bị thay đổi theo yêu cầu của bạn.</string>
+    <string name="chatbot_draft_ai_loading_body">Đang đọc bản nháp và chuẩn bị thay đổi theo yêu cầu của bạn.</string>
     <string name="chatbot_draft_ai_error_title">Chưa thể tạo đề xuất</string>
-    <string name="chatbot_draft_ai_error_body">Kết nối bị gián đoạn. Yêu cầu được giữ lại; D1 và hợp đồng gốc chưa thay đổi.</string>
+    <string name="chatbot_draft_ai_error_body">Kết nối bị gián đoạn. Yêu cầu được giữ lại; bản nháp và hợp đồng gốc chưa thay đổi.</string>
     <string name="chatbot_draft_ai_retry">Thử lại</string>
     <string name="chatbot_draft_ai_edit_request">Sửa yêu cầu</string>
     <string name="chatbot_draft_ai_proposal_title">Đã tạo 1 đề xuất chỉnh sửa</string>
     <string name="chatbot_draft_ai_proposal_change">Đề xuất vẫn chưa được áp dụng vào bản nháp.</string>
     <string name="chatbot_draft_ai_proposal_note">Bạn cần chọn đề xuất và xác nhận áp dụng để tạo phiên bản mới.</string>
     <string name="chatbot_draft_ai_review_changes">Duyệt thay đổi</string>
-    <string name="chatbot_draft_ai_approval_pending">Đề xuất đã sẵn sàng để xem xét; chưa áp dụng vào D1.</string>
+    <string name="chatbot_draft_ai_no_change_title">AI không đề xuất thay đổi nào</string>
+    <string name="chatbot_draft_ai_no_change_body">Bản nháp hiện tại đã đáp ứng yêu cầu này.</string>
+    <string name="chatbot_draft_ai_no_change_note">Bản nháp giữ nguyên. Bạn có thể sửa yêu cầu và gửi lại.</string>
+    <string name="chatbot_draft_ai_approval_pending">Đề xuất đã sẵn sàng để xem xét; chưa áp dụng vào bản nháp.</string>
     <string name="chatbot_draft_ai_approval_title">Áp dụng thay đổi đã chọn?</string>
-    <string name="chatbot_draft_ai_approval_body">Áp dụng đề xuất chỉnh sửa đã chọn.
-D1 · Bản nháp AI chưa lưu → D2 · Bản chỉnh sửa mới, chưa lưu.
-Hợp đồng gốc không thay đổi. D1 được giữ nguyên.
-Các điều khoản còn lại và thông tin trong [ngoặc vuông] không đổi.</string>
-    <string name="chatbot_draft_ai_approval_body_no_placeholders">Áp dụng đề xuất chỉnh sửa đã chọn.
-D1 · Bản nháp AI chưa lưu → D2 · Bản chỉnh sửa mới, chưa lưu.
-Hợp đồng gốc không thay đổi. D1 được giữ nguyên.
-Các điều khoản còn lại không đổi.</string>
+    <string name="chatbot_draft_ai_approval_body">Áp dụng đề xuất chỉnh sửa đã chọn thành một phiên bản mới của bản nháp.\nPhiên bản hiện tại và hợp đồng gốc được giữ nguyên.\nCác điều khoản còn lại và thông tin trong [ngoặc vuông] không đổi.</string>
+    <string name="chatbot_draft_ai_approval_body_no_placeholders">Áp dụng đề xuất chỉnh sửa đã chọn thành một phiên bản mới của bản nháp.\nPhiên bản hiện tại và hợp đồng gốc được giữ nguyên.\nCác điều khoản còn lại không đổi.</string>
     <string name="chatbot_draft_ai_approval_confirm">Xác nhận áp dụng</string>
     <string name="chatbot_draft_manual_version_metadata">Bản chỉnh sửa thủ công · Chưa lưu</string>
     <string name="chatbot_draft_ai_version_metadata">Đề xuất AI · Bản D2 chưa lưu</string>
     <string name="chatbot_draft_section_3_approved_body">Thời hạn hợp đồng lao động minh họa là 30 tháng kể từ ngày bắt đầu làm việc do hai bên thỏa thuận. Thời hạn thực tế cần được các bên xác nhận theo quy định áp dụng.
 Đây là đề xuất trong bản D2 mới; D1 và hợp đồng gốc không thay đổi.</string>
     <string name="chatbot_draft_ai_review_title">Duyệt thay đổi</string>
-    <string name="chatbot_draft_ai_review_metadata">Bản nháp AI chưa lưu · Đề xuất chỉnh sửa</string>
+    <string name="chatbot_draft_ai_review_metadata">Đề xuất chỉnh sửa của AI</string>
     <string name="chatbot_draft_ai_review_clause">Nội dung đề xuất chỉnh sửa</string>
     <string name="chatbot_draft_ai_review_selected">Đã chọn</string>
     <string name="chatbot_draft_ai_review_rejected">Đã từ chối</string>
-    <string name="chatbot_draft_ai_review_before_label">TRƯỚC · BẢN NHÁP D1</string>
+    <string name="chatbot_draft_ai_review_before_label">TRƯỚC · BẢN NHÁP HIỆN TẠI</string>
     <string name="chatbot_draft_ai_review_before">Thời hạn hợp đồng lao động minh họa là 24 tháng kể từ ngày bắt đầu làm việc do hai bên thỏa thuận.</string>
-    <string name="chatbot_draft_ai_review_before_empty">Bản nháp hiện tại. Đoạn thay đổi không được tách riêng.</string>
+    <string name="chatbot_draft_ai_review_before_empty">Không có. Đây là đoạn thêm mới.</string>
+    <string name="chatbot_draft_ai_review_after_removed">Bỏ đoạn này khỏi bản nháp.</string>
     <string name="chatbot_draft_ai_review_after_label">SAU · ĐỀ XUẤT AI, CHƯA ÁP DỤNG</string>
     <string name="chatbot_draft_ai_review_after">Thời hạn hợp đồng lao động minh họa là 30 tháng kể từ ngày bắt đầu làm việc do hai bên thỏa thuận.</string>
     <string name="chatbot_draft_ai_review_reason">Lý do: thực hiện yêu cầu tăng thời hạn thêm 6 tháng. Ngày bắt đầu làm việc và quy định gia hạn giữ nguyên.</string>
@@ -160,8 +158,8 @@ Các điều khoản còn lại không đổi.</string>
     <string name="chatbot_draft_ai_review_accept_selected">✓ Chấp nhận</string>
     <string name="chatbot_draft_ai_review_reject">Từ chối</string>
     <string name="chatbot_draft_ai_review_reject_selected">✓ Từ chối</string>
-    <string name="chatbot_draft_ai_review_note_accepted">Các phần khác giữ nguyên. Tiếp tục để xem xác nhận tạo D2; chưa áp dụng vào D1.</string>
-    <string name="chatbot_draft_ai_review_note_rejected">Chưa có đề xuất nào được chọn. Chấp nhận đề xuất nếu muốn tiếp tục; D1 giữ nguyên.</string>
+    <string name="chatbot_draft_ai_review_note_accepted">Các phần khác giữ nguyên. Tiếp tục để xác nhận tạo phiên bản mới; bản nháp hiện tại chưa bị thay đổi.</string>
+    <string name="chatbot_draft_ai_review_note_rejected">Chưa có đề xuất nào được chọn. Chấp nhận đề xuất nếu muốn tiếp tục; bản nháp giữ nguyên.</string>
     <string name="chatbot_draft_ai_review_count_accepted">Đã chọn 1 / 1 đề xuất</string>
     <string name="chatbot_draft_ai_review_count_rejected">Đã chọn 0 / 1 đề xuất</string>
     <string name="chatbot_draft_ai_review_not_applied">Chưa áp dụng</string>
@@ -169,24 +167,24 @@ Các điều khoản còn lại không đổi.</string>
     <string name="chatbot_draft_ai_apply_title">Áp dụng thay đổi</string>
     <string name="chatbot_draft_ai_apply_selected_count">1 ĐỀ XUẤT ĐÃ CHỌN</string>
     <string name="chatbot_draft_ai_apply_change">Đề xuất chỉnh sửa đã chọn</string>
-    <string name="chatbot_draft_ai_apply_source">Nguồn: D1 · Bản nháp AI chưa lưu</string>
-    <string name="chatbot_draft_ai_apply_result">Kết quả: D2 · Bản chỉnh sửa độc lập, chưa lưu</string>
+    <string name="chatbot_draft_ai_apply_source">Nguồn: phiên bản đang xem của bản nháp</string>
+    <string name="chatbot_draft_ai_apply_result">Kết quả: phiên bản mới của bản nháp</string>
     <string name="chatbot_draft_ai_apply_summary_note">Các điều khoản khác giữ nguyên. Không có thay đổi nào được áp dụng trước khi xác nhận.</string>
-    <string name="chatbot_draft_ai_apply_loading_title">Đang tạo bản chỉnh sửa D2</string>
-    <string name="chatbot_draft_ai_apply_loading_body">Đang tạo bản sao từ D1 và áp dụng 1 thay đổi bạn đã xác nhận. Chưa lưu thành hợp đồng.</string>
+    <string name="chatbot_draft_ai_apply_loading_title">Đang tạo phiên bản mới</string>
+    <string name="chatbot_draft_ai_apply_loading_body">Đang áp dụng thay đổi bạn đã xác nhận vào phiên bản mới. Chưa lưu thành hợp đồng.</string>
     <string name="chatbot_draft_ai_apply_error_title">Chưa thể áp dụng thay đổi</string>
-    <string name="chatbot_draft_ai_apply_error_body">Không thể hoàn tất tạo D2. D1 và lựa chọn 1/1 đề xuất vẫn được giữ. Thử lại không áp dụng lặp.</string>
-    <string name="chatbot_draft_ai_apply_error_note">Chưa có D2 mới. Bạn có thể thử lại hoặc quay lại duyệt với lựa chọn đã giữ.</string>
-    <string name="chatbot_draft_ai_apply_success_title">Đã tạo bản chỉnh sửa D2</string>
-    <string name="chatbot_draft_ai_apply_success_body">D2 được tạo từ D1 và đề xuất bạn đã xác nhận. Đây là bản nháp chỉnh sửa chưa lưu.</string>
-    <string name="chatbot_draft_ai_apply_document_name">Hợp đồng lao động · D2</string>
-    <string name="chatbot_draft_ai_apply_document_metadata">Tạo từ D1 sau xác nhận</string>
-    <string name="chatbot_draft_ai_apply_document_badge">Phiên bản chỉnh sửa · Chưa lưu</string>
-    <string name="chatbot_draft_ai_apply_preserve_note">Hợp đồng gốc không thay đổi. D1 được giữ nguyên.</string>
+    <string name="chatbot_draft_ai_apply_error_body">Chưa thể tạo phiên bản mới. Bản nháp và lựa chọn của bạn vẫn được giữ. Thử lại không áp dụng lặp.</string>
+    <string name="chatbot_draft_ai_apply_error_note">Chưa có phiên bản mới. Bạn có thể thử lại hoặc quay lại duyệt với lựa chọn đã giữ.</string>
+    <string name="chatbot_draft_ai_apply_success_title">Đã tạo phiên bản chỉnh sửa</string>
+    <string name="chatbot_draft_ai_apply_success_body">Phiên bản mới được tạo từ bản nháp và đề xuất bạn đã xác nhận.</string>
+    <string name="chatbot_draft_ai_apply_document_name">Phiên bản chỉnh sửa mới</string>
+    <string name="chatbot_draft_ai_apply_document_metadata">Tạo sau khi bạn xác nhận</string>
+    <string name="chatbot_draft_ai_apply_document_badge">Phiên bản chỉnh sửa</string>
+    <string name="chatbot_draft_ai_apply_preserve_note">Hợp đồng gốc không thay đổi. Phiên bản trước vẫn được giữ.</string>
     <string name="chatbot_draft_ai_apply_pending">Đang áp dụng…</string>
     <string name="chatbot_draft_ai_apply_retry">Thử lại</string>
     <string name="chatbot_draft_ai_apply_return">Quay lại</string>
-    <string name="chatbot_draft_ai_apply_view">Xem bản D2</string>
+    <string name="chatbot_draft_ai_apply_view">Xem phiên bản mới</string>
     <string name="chatbot_draft_ai_apply_manage">Quản lý phiên bản</string>
     <string name="chatbot_draft_versions_title">Quản lý phiên bản</string>
     <string name="chatbot_draft_versions_contract_name">Hợp đồng lao động</string>

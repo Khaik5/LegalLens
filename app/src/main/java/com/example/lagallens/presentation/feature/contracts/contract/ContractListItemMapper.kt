@@ -54,11 +54,14 @@ fun EmploymentContract.toContractListItem(subtitle: String): ContractListItem {
     val riskIconRes = when {
         isHighRisk -> R.drawable.ic_dashboard_risk_high
         riskLevel == ContractRiskLevel.NOT_ANALYZED -> R.drawable.ic_contract_risk_pending
+        // A medium risk is a warning, not the green check of a safe contract.
+        riskLevel == ContractRiskLevel.MEDIUM -> R.drawable.ic_contract_risk_medium
         else -> R.drawable.ic_dashboard_risk_low
     }
     val riskTextColorRes = when {
         isHighRisk -> R.color.contract_risk_high
         riskLevel == ContractRiskLevel.NOT_ANALYZED -> R.color.legal_lens_secondary_text
+        riskLevel == ContractRiskLevel.MEDIUM -> R.color.contract_pending
         else -> R.color.contract_complete
     }
     val contractType = when (type) {

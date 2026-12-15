@@ -73,7 +73,7 @@ class ChatbotDraftAiReviewActivity : DraftSessionActivity() {
         state.proposal?.let { proposal ->
             draftAiReviewClause.text = proposal.clauseTitle.ifBlank { getString(R.string.chatbot_draft_ai_review_clause) }
             draftAiReviewBefore.text = proposal.originalText.ifBlank { getString(R.string.chatbot_draft_ai_review_before_empty) }
-            draftAiReviewAfter.text = proposal.proposedText
+            draftAiReviewAfter.text = proposal.proposedText.ifBlank { getString(R.string.chatbot_draft_ai_review_after_removed) }
             draftAiReviewReason.text = proposal.reason
         }
         draftAiReviewCard.setBackgroundResource(if (accepted) R.drawable.bg_chatbot_ai_review_selected else R.drawable.bg_chatbot_source_document)

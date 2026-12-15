@@ -23,7 +23,10 @@ data class DraftEditProposal(
     val originalText: String,
     val proposedText: String,
     val reason: String
-)
+) {
+    /** False when the AI returned the draft unchanged, so there is nothing to apply. */
+    val hasChanges: Boolean get() = originalText.isNotBlank() || proposedText.isNotBlank()
+}
 
 /** Draft operations that need generated content; every result is stored before it is returned. */
 interface DraftAiRepository {

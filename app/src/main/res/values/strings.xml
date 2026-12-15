@@ -420,8 +420,8 @@
     <string name="contract_detail_active_status">Đang hiệu lực</string>
     <string name="contract_detail_low_risk">Rủi ro thấp</string>
     <string name="contract_detail_assistant_title">Chức năng trợ lý AI</string>
-    <string name="contract_detail_view_document">Xem tài liệu</string>
-    <string name="contract_detail_ocr_text">OCR Văn bản</string>
+    <string name="contract_detail_view_document">Xem tài liệu gốc</string>
+    <string name="contract_detail_ocr_text">Nội dung HĐ</string>
     <string name="contract_detail_analyze">Phân tích AI</string>
     <string name="contract_detail_chat">Trò chuyện AI</string>
     <string name="contract_detail_compare">So sánh HĐ</string>
@@ -522,7 +522,7 @@
     <string name="analysis_result_risks">Rủi ro</string>
     <string name="analysis_result_references">Tham chiếu</string>
     <string name="analysis_result_summary_title">Tóm tắt</string>
-    <string name="analysis_result_summary_description">Tổng quan các điều khoản chính</string>
+    <string name="analysis_result_summary_description">Nội dung chính của hợp đồng</string>
     <string name="analysis_result_important_information_title">Thông tin quan trọng</string>
     <string name="analysis_result_important_information_description">Lương, thử việc, thời hạn...</string>
     <string name="analysis_result_parties_title">Bên liên quan</string>
@@ -916,6 +916,7 @@
     <string name="chatbot_answer_pending">Câu hỏi đã được gửi nhưng chưa có câu trả lời. Hãy kiểm tra lại sau ít phút.</string>
     <string name="chatbot_answer_check_again">Kiểm tra lại</string>
     <string name="chatbot_answer_checking">Đang kiểm tra…</string>
+    <string name="chatbot_answer_typing">LegalLens đang soạn câu trả lời</string>
     <string name="analysis_ai_unavailable">Phân tích AI chưa sẵn sàng. Vui lòng thử lại sau.</string>
     <string name="chatbot_new_chat_question_description">Đặt câu hỏi về hợp đồng gốc.</string>
     <string name="chatbot_answer_failed">Không thể tạo câu trả lời. Vui lòng thử lại.</string>

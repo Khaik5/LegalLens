@@ -77,12 +77,15 @@ class OcrReviewActivity : com.example.lagallens.presentation.feature.ocr.OcrSess
         val confidence = intent.getStringExtra(EXTRA_CONFIDENCE).orEmpty()
         // A review the user asked for on a confidently read document is not worded as a warning about the confidence.
         val confidencePercent = Regex("\\d+").find(confidence)?.value?.toIntOrNull()
+        // Text copied from the file has nothing misread to warn about.
+        val isTextLayer = intent.getBooleanExtra(EXTRA_TEXT_LAYER, false)
         binding.ocrReviewAlertText.text = when {
+            isTextLayer -> getString(R.string.ocr_review_alert_text_layer)
             confidencePercent == null -> getString(R.string.ocr_review_alert_generic)
             confidencePercent >= HIGH_CONFIDENCE_PERCENT -> getString(R.string.ocr_review_alert_confidence_high, confidence)
             else -> getString(R.string.ocr_review_alert_confidence, confidence)
         }
-        if (confidencePercent != null && confidencePercent >= HIGH_CONFIDENCE_PERCENT) {
+        if (isTextLayer || (confidencePercent != null && confidencePercent >= HIGH_CONFIDENCE_PERCENT)) {
             val confidentColor = ContextCompat.getColor(this, R.color.contract_complete)
             binding.ocrReviewTitle.setText(R.string.ocr_review_title_confident)
             binding.ocrReviewAlert.setBackgroundResource(R.drawable.bg_ocr_review_confident)
@@ -209,6 +212,7 @@ class OcrReviewActivity : com.example.lagallens.presentation.feature.ocr.OcrSess
         const val EXTRA_CONTRACT_ID = "ocr_review_contract_id"
         const val EXTRA_DOCUMENT_TEXT_TOKEN = "ocr_review_document_text_token"
         private const val EXTRA_CONFIDENCE = "ocr_review_confidence"
+        private const val EXTRA_TEXT_LAYER = "ocr_review_text_layer"
         private const val HIGH_CONFIDENCE_PERCENT = 90
 
         private const val EXTRA_WARNING_SECTIONS = "ocr_review_warning_sections"
@@ -224,12 +228,13 @@ class OcrReviewActivity : com.example.lagallens.presentation.feature.ocr.OcrSess
             return sections.indices.map { OcrReviewWarning(sections[it], confidences[it], values[it], sources[it]) }
         }
 
-        fun createIntent(context: Context, documentId: String = "", contractId: String? = null, documentText: String = "", warnings: List<com.example.lagallens.domain.model.ocr.OcrWarning> = emptyList(), confidencePercentage: String = ""): Intent =
+        fun createIntent(context: Context, documentId: String = "", contractId: String? = null, documentText: String = "", warnings: List<com.example.lagallens.domain.model.ocr.OcrWarning> = emptyList(), confidencePercentage: String = "", isTextLayer: Boolean = false): Intent =
             com.example.lagallens.presentation.feature.ocr.OcrSession.stamp(context, Intent(context, OcrReviewActivity::class.java)
                 .putExtra(EXTRA_DOCUMENT_ID, documentId)
                 .putExtra(EXTRA_CONTRACT_ID, contractId)
                 .putExtra(EXTRA_DOCUMENT_TEXT_TOKEN, OcrTextHandoff.put(documentText))
                 .putExtra(EXTRA_CONFIDENCE, confidencePercentage)
+                .putExtra(EXTRA_TEXT_LAYER, isTextLayer)
                 .putStringArrayListExtra(EXTRA_WARNING_SECTIONS, ArrayList(warnings.map { it.section }))
                 .putStringArrayListExtra(EXTRA_WARNING_CONFIDENCES, ArrayList(warnings.map { it.confidence }))
                 .putStringArrayListExtra(EXTRA_WARNING_VALUES, ArrayList(warnings.map { it.recognizedValue }))

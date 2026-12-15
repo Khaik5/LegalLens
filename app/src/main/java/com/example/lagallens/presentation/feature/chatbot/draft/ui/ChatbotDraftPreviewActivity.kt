@@ -125,7 +125,7 @@ class ChatbotDraftPreviewActivity : DraftSessionActivity() {
     private fun showSaveDraftCopy(version: String) {
         if (supportFragmentManager.findFragmentByTag(SaveDraftCopyBottomSheet.TAG) == null) {
         val state = viewModel.uiState.value
-        SaveDraftCopyBottomSheet.newInstance(version, state.content.orEmpty(), state.contractId, state.draftId)
+        SaveDraftCopyBottomSheet.newInstance(version, state.content.orEmpty(), state.contractId, state.draftId, state.title)
             .show(supportFragmentManager, SaveDraftCopyBottomSheet.TAG)
         }
     }

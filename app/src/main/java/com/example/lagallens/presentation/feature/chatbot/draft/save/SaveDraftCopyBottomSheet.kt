@@ -51,7 +51,8 @@ class SaveDraftCopyBottomSheet : BottomSheetDialogFragment() {
             version,
             arguments?.getString(KEY_CONTENT).orEmpty(),
             arguments?.getString(KEY_CONTRACT_ID),
-            arguments?.getString(KEY_SOURCE_DRAFT_ID)
+            arguments?.getString(KEY_SOURCE_DRAFT_ID),
+            arguments?.getString(KEY_TITLE)
         )
         binding.saveDraftSelectedVersion.text = getString(R.string.draft_save_selected_version, version)
         val warningRes = savedDraftWarningRes(arguments?.getString(KEY_CONTENT))
@@ -119,12 +120,14 @@ class SaveDraftCopyBottomSheet : BottomSheetDialogFragment() {
         private const val KEY_CONTENT = "save_draft_content"
         private const val KEY_CONTRACT_ID = "save_draft_contract_id"
         private const val KEY_SOURCE_DRAFT_ID = "save_draft_source_draft_id"
-        fun newInstance(version: String = "D2", content: String = "", contractId: String? = null, sourceDraftId: String? = null) = SaveDraftCopyBottomSheet().apply {
+        private const val KEY_TITLE = "save_draft_title"
+        fun newInstance(version: String = "D2", content: String = "", contractId: String? = null, sourceDraftId: String? = null, title: String? = null) = SaveDraftCopyBottomSheet().apply {
             arguments = android.os.Bundle().apply {
                 putString(KEY_VERSION, version)
                 putString(KEY_CONTENT, content)
                 putString(KEY_CONTRACT_ID, contractId)
                 putString(KEY_SOURCE_DRAFT_ID, sourceDraftId)
+                putString(KEY_TITLE, title)
             }
         }
     }

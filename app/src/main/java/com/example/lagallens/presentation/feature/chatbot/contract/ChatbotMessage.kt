@@ -17,6 +17,8 @@ data class ChatbotMessage(
     val showDraftNotice: Boolean = false,
     val isDraftAction: Boolean = false,
     val isDraftLoading: Boolean = false,
+    /** Shown only while the assistant is writing a reply; never stored in the transcript. */
+    val isTyping: Boolean = false,
     val createdAtEpochMillis: Long = System.currentTimeMillis()
 )
 

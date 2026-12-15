@@ -16,5 +16,7 @@ data class OcrResultUiState(
     val isReviewConfirmed: Boolean = false,
     /** The recognized text was read from the backend, so an empty [documentText] really is empty. */
     val isTextLoaded: Boolean = false,
+    /** The text was copied from the file itself (a PDF text layer or a saved draft), not recognised from an image. */
+    val isTextLayer: Boolean = false,
     val errorMessageRes: Int? = null
 )

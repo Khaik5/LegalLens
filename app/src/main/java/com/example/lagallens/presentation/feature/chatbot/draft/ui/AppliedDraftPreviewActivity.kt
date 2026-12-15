@@ -107,7 +107,7 @@ class AppliedDraftPreviewActivity : DraftSessionActivity() {
     private fun showSaveSheet() {
         if (!isOwnerSession()) return
         if (draftContent.isBlank() || isFinishing || supportFragmentManager.findFragmentByTag(SaveDraftCopyBottomSheet.TAG) != null) return
-        SaveDraftCopyBottomSheet.newInstance(activeVersion, draftContent, contractId, draftId)
+        SaveDraftCopyBottomSheet.newInstance(activeVersion, draftContent, contractId, draftId, binding.draftAppliedDocumentName.text?.toString())
             .show(supportFragmentManager, SaveDraftCopyBottomSheet.TAG)
     }
 

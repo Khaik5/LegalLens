@@ -37,7 +37,7 @@
     <string name="chatbot_draft_regeneration_error_body">The connection was interrupted. D1 and the regeneration request are retained; no D1-R draft exists yet.</string>
     <string name="chatbot_draft_regeneration_error_note">Retrying keeps D1 and does not overwrite the original contract.</string>
     <string name="chatbot_draft_regeneration_retry">Try again</string>
-    <string name="chatbot_draft_return_to_source">Return to D1</string>
+    <string name="chatbot_draft_return_to_source">Back to the draft</string>
     <string name="chatbot_draft_regeneration_success_title">Draft D1-R created</string>
     <string name="chatbot_draft_regeneration_success_body">D1-R is a new 24-month AI draft and is not saved. D1 remains; the original contract is unchanged.</string>
     <string name="chatbot_draft_regeneration_result_name">Demo employment contract · D1-R</string>
@@ -96,10 +96,10 @@ Unsigned · Complete and review all [bracketed] fields.</string>
     <string name="chatbot_draft_manual_saved_note">D1 and the original contract were not changed.</string>
     <string name="chatbot_draft_manual_saved_view">View M1 copy</string>
     <string name="chatbot_draft_ai_sheet_title">Ask AI to edit</string>
-    <string name="chatbot_draft_ai_document_name">Demo employment contract · D1</string>
-    <string name="chatbot_draft_ai_document_metadata">AI draft · Not saved</string>
+    <string name="chatbot_draft_ai_document_name">Current draft</string>
+    <string name="chatbot_draft_ai_document_metadata">AI-drafted contract</string>
     <string name="chatbot_draft_ai_scope_whole">Whole contract</string>
-    <string name="chatbot_draft_ai_scope_note_whole">AI will read all of D1 for consistency and propose only changes requested.</string>
+    <string name="chatbot_draft_ai_scope_note_whole">AI reads the whole draft for consistency and proposes only the requested changes.</string>
     <string name="chatbot_draft_ai_scope_note_selected">Only the selected clause is proposed for change. Other clauses stay unchanged.</string>
     <string name="chatbot_draft_ai_prompt_label">What would you like to change?</string>
     <string name="chatbot_draft_ai_prompt_hint">Describe the changes you need</string>
@@ -107,7 +107,7 @@ Unsigned · Complete and review all [bracketed] fields.</string>
     <string name="chatbot_draft_ai_suggestion_term">Change the term</string>
     <string name="chatbot_draft_ai_suggestion_payment">Clarify payment</string>
     <string name="chatbot_draft_ai_suggestion_payment_request">Clarify how the salary and pay date are written. Keep all other information unchanged.</string>
-    <string name="chatbot_draft_ai_review_note">AI creates a proposal for your review. D1 and the original contract are not changed automatically.</string>
+    <string name="chatbot_draft_ai_review_note">AI only creates a proposal for your review. The current draft and the original contract are not changed automatically.</string>
     <string name="chatbot_draft_ai_submit">Send edit request</string>
     <string name="chatbot_draft_ai_cancel">Go back</string>
     <string name="chatbot_draft_ai_sheet_cancel">Cancel</string>
@@ -117,42 +117,40 @@ Unsigned · Complete and review all [bracketed] fields.</string>
     <string name="chatbot_draft_ai_prompt_required">Enter an edit request.</string>
     <string name="chatbot_draft_ai_title">Edit with AI</string>
     <string name="chatbot_draft_ai_source_metadata">AI draft</string>
-    <string name="chatbot_draft_ai_source_badge">Source: %1$s · Not saved</string>
+    <string name="chatbot_draft_ai_source_badge">Source: current draft</string>
     <string name="chatbot_draft_ai_request_label_selected">Request · Selected clause</string>
     <string name="chatbot_draft_ai_request_label_whole">Request · Whole contract</string>
     <string name="chatbot_draft_ai_loading_title">AI is preparing a proposal</string>
-    <string name="chatbot_draft_ai_loading_body">Reading D1 and preparing the requested change.</string>
+    <string name="chatbot_draft_ai_loading_body">Reading the draft and preparing the requested change.</string>
     <string name="chatbot_draft_ai_error_title">Could not create a proposal</string>
-    <string name="chatbot_draft_ai_error_body">The connection was interrupted. Your request is retained; D1 and the original contract are unchanged.</string>
+    <string name="chatbot_draft_ai_error_body">The connection was interrupted. Your request is kept; the draft and the original contract are unchanged.</string>
     <string name="chatbot_draft_ai_retry">Try again</string>
     <string name="chatbot_draft_ai_edit_request">Edit request</string>
     <string name="chatbot_draft_ai_proposal_title">1 edit proposal created</string>
     <string name="chatbot_draft_ai_proposal_change">The proposal has not been applied to the draft yet.</string>
     <string name="chatbot_draft_ai_proposal_note">Select the proposal and confirm it to create a new version.</string>
     <string name="chatbot_draft_ai_review_changes">Review changes</string>
-    <string name="chatbot_draft_ai_approval_pending">The proposal is ready for review; it has not been applied to D1.</string>
+    <string name="chatbot_draft_ai_no_change_title">AI proposed no changes</string>
+    <string name="chatbot_draft_ai_no_change_body">The current draft already meets this request.</string>
+    <string name="chatbot_draft_ai_no_change_note">The draft stays as it is. You can edit the request and send it again.</string>
+    <string name="chatbot_draft_ai_approval_pending">The proposal is ready for review; it has not been applied to the draft.</string>
     <string name="chatbot_draft_ai_approval_title">Apply the selected change?</string>
-    <string name="chatbot_draft_ai_approval_body">Apply the selected edit proposal.
-D1 · Unsaved AI draft → D2 · New edited version, not saved.
-The original contract is unchanged. D1 is kept.
-The remaining clauses and [bracketed] fields do not change.</string>
-    <string name="chatbot_draft_ai_approval_body_no_placeholders">Apply the selected edit proposal.
-D1 · Unsaved AI draft → D2 · New edited version, not saved.
-The original contract is unchanged. D1 is kept.
-The remaining clauses do not change.</string>
+    <string name="chatbot_draft_ai_approval_body">Apply the selected proposal as a new version of the draft.\nThe current version and the original contract are kept.\nOther clauses and the [bracketed] details stay unchanged.</string>
+    <string name="chatbot_draft_ai_approval_body_no_placeholders">Apply the selected proposal as a new version of the draft.\nThe current version and the original contract are kept.\nOther clauses stay unchanged.</string>
     <string name="chatbot_draft_ai_approval_confirm">Confirm and apply</string>
     <string name="chatbot_draft_manual_version_metadata">Manual edit · Not saved</string>
     <string name="chatbot_draft_ai_version_metadata">AI proposal · D2 not saved</string>
     <string name="chatbot_draft_section_3_approved_body">The illustrative employment term is 30 months from the agreed start date. The parties must confirm the actual term under applicable requirements.
 This is a proposal in a new D2 copy; D1 and the original contract remain unchanged.</string>
     <string name="chatbot_draft_ai_review_title">Review changes</string>
-    <string name="chatbot_draft_ai_review_metadata">AI draft not saved · Edit proposal</string>
+    <string name="chatbot_draft_ai_review_metadata">AI edit proposal</string>
     <string name="chatbot_draft_ai_review_clause">Proposed edit</string>
     <string name="chatbot_draft_ai_review_selected">Selected</string>
     <string name="chatbot_draft_ai_review_rejected">Rejected</string>
-    <string name="chatbot_draft_ai_review_before_label">BEFORE · D1 DRAFT</string>
+    <string name="chatbot_draft_ai_review_before_label">BEFORE · CURRENT DRAFT</string>
     <string name="chatbot_draft_ai_review_before">The illustrative employment term is 24 months from the agreed start date.</string>
-    <string name="chatbot_draft_ai_review_before_empty">Current draft. The changed passage is not shown separately.</string>
+    <string name="chatbot_draft_ai_review_before_empty">None. This is a new passage.</string>
+    <string name="chatbot_draft_ai_review_after_removed">Remove this passage from the draft.</string>
     <string name="chatbot_draft_ai_review_after_label">AFTER · AI PROPOSAL, NOT APPLIED</string>
     <string name="chatbot_draft_ai_review_after">The illustrative employment term is 30 months from the agreed start date.</string>
     <string name="chatbot_draft_ai_review_reason">Reason: applies the request to extend the term by 6 months. The start date and renewal terms stay unchanged.</string>
@@ -160,8 +158,8 @@ This is a proposal in a new D2 copy; D1 and the original contract remain unchang
     <string name="chatbot_draft_ai_review_accept_selected">✓ Accept</string>
     <string name="chatbot_draft_ai_review_reject">Reject</string>
     <string name="chatbot_draft_ai_review_reject_selected">✓ Reject</string>
-    <string name="chatbot_draft_ai_review_note_accepted">Other parts stay unchanged. Continue to confirm creating D2; D1 has not been changed.</string>
-    <string name="chatbot_draft_ai_review_note_rejected">No proposal is selected. Accept it to continue; D1 stays as it is.</string>
+    <string name="chatbot_draft_ai_review_note_accepted">Other parts stay unchanged. Continue to confirm a new version; the current draft has not been changed.</string>
+    <string name="chatbot_draft_ai_review_note_rejected">No proposal is selected. Accept it to continue; the draft stays as it is.</string>
     <string name="chatbot_draft_ai_review_count_accepted">1 / 1 proposal selected</string>
     <string name="chatbot_draft_ai_review_count_rejected">0 / 1 proposals selected</string>
     <string name="chatbot_draft_ai_review_not_applied">Not applied</string>
@@ -169,24 +167,24 @@ This is a proposal in a new D2 copy; D1 and the original contract remain unchang
     <string name="chatbot_draft_ai_apply_title">Apply changes</string>
     <string name="chatbot_draft_ai_apply_selected_count">1 PROPOSAL SELECTED</string>
     <string name="chatbot_draft_ai_apply_change">Selected edit proposal</string>
-    <string name="chatbot_draft_ai_apply_source">Source: D1 · AI draft not saved</string>
-    <string name="chatbot_draft_ai_apply_result">Result: D2 · Separate edited copy, not saved</string>
+    <string name="chatbot_draft_ai_apply_source">Source: the draft version you are viewing</string>
+    <string name="chatbot_draft_ai_apply_result">Result: a new version of the draft</string>
     <string name="chatbot_draft_ai_apply_summary_note">Other clauses stay unchanged. No changes are applied before confirmation.</string>
-    <string name="chatbot_draft_ai_apply_loading_title">Creating edited copy D2</string>
-    <string name="chatbot_draft_ai_apply_loading_body">Copying D1 and applying the one change you confirmed. This is not saved as a contract.</string>
+    <string name="chatbot_draft_ai_apply_loading_title">Creating the new version</string>
+    <string name="chatbot_draft_ai_apply_loading_body">Applying the change you confirmed to a new version. It is not saved as a contract.</string>
     <string name="chatbot_draft_ai_apply_error_title">Could not apply the change</string>
-    <string name="chatbot_draft_ai_apply_error_body">Could not finish creating D2. D1 and your 1/1 selected proposal are retained. Retry will not apply the change twice.</string>
-    <string name="chatbot_draft_ai_apply_error_note">No new D2 exists yet. Retry or return to review with your selection retained.</string>
-    <string name="chatbot_draft_ai_apply_success_title">Edited copy D2 created</string>
-    <string name="chatbot_draft_ai_apply_success_body">D2 was created from D1 and the proposal you confirmed. It is an unsaved draft.</string>
-    <string name="chatbot_draft_ai_apply_document_name">Demo employment contract · D2</string>
-    <string name="chatbot_draft_ai_apply_document_metadata">Created from D1 after confirmation</string>
-    <string name="chatbot_draft_ai_apply_document_badge">Edited version · Not saved</string>
-    <string name="chatbot_draft_ai_apply_preserve_note">The original contract is unchanged. D1 is preserved.</string>
+    <string name="chatbot_draft_ai_apply_error_body">The new version could not be created. The draft and your selection are kept. Retrying will not apply the change twice.</string>
+    <string name="chatbot_draft_ai_apply_error_note">No new version yet. You can retry or go back to the review with your selection kept.</string>
+    <string name="chatbot_draft_ai_apply_success_title">Edited version created</string>
+    <string name="chatbot_draft_ai_apply_success_body">The new version was created from the draft and the proposal you confirmed.</string>
+    <string name="chatbot_draft_ai_apply_document_name">New edited version</string>
+    <string name="chatbot_draft_ai_apply_document_metadata">Created after your confirmation</string>
+    <string name="chatbot_draft_ai_apply_document_badge">Edited version</string>
+    <string name="chatbot_draft_ai_apply_preserve_note">The original contract is unchanged. The previous version is kept.</string>
     <string name="chatbot_draft_ai_apply_pending">Applying…</string>
     <string name="chatbot_draft_ai_apply_retry">Try again</string>
     <string name="chatbot_draft_ai_apply_return">Go back</string>
-    <string name="chatbot_draft_ai_apply_view">View D2</string>
+    <string name="chatbot_draft_ai_apply_view">View new version</string>
     <string name="chatbot_draft_ai_apply_manage">Manage versions</string>
     <string name="chatbot_draft_versions_title">Manage versions</string>
     <string name="chatbot_draft_versions_contract_name">Demo employment contract</string>
