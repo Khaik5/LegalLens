@@ -30,6 +30,10 @@ class CompareFieldFormatter(private val context: Context) {
         is ContractFieldValue.Text -> when (field) {
             FIELD_CONTRACT_TYPE -> contractTypeRes(value.value)?.let(context::getString) ?: value.value
             FIELD_START_DATE, FIELD_END_DATE -> dateText(value.value)
+            // A probation pay of 100 or less is a share of the salary ("85" means 85%), larger ones are an amount.
+            FIELD_PROBATION_SALARY -> value.value.trim().toBigDecimalOrNull()
+                ?.takeIf { it > java.math.BigDecimal.ZERO && it <= java.math.BigDecimal(100) }
+                ?.let { numberText(value.value) + "%" } ?: numberText(value.value)
             else -> numberText(value.value)
         }
     }
@@ -56,10 +60,11 @@ class CompareFieldFormatter(private val context: Context) {
         else -> listOf(role.foldForSearch())
     }
 
-    private fun roleText(role: String): String = when (role.uppercase()) {
+    /** OTHER and unknown codes are left out: they say nothing a reader can use. */
+    private fun roleText(role: String): String? = when (role.uppercase()) {
         "EMPLOYER" -> context.getString(R.string.compare_party_role_employer)
         "EMPLOYEE" -> context.getString(R.string.compare_party_role_employee)
-        else -> role
+        else -> null
     }
 
     @StringRes
@@ -96,6 +101,7 @@ class CompareFieldFormatter(private val context: Context) {
         const val FIELD_CONTRACT_TYPE = "contractType"
         const val FIELD_START_DATE = "startDate"
         const val FIELD_END_DATE = "endDate"
+        const val FIELD_PROBATION_SALARY = "probationSalary"
         val PLAIN_NUMBER = Regex("""-?\d+(\.\d+)?""")
     }
 }

@@ -294,9 +294,10 @@ class ChatbotActivity : AppCompatActivity() {
         chatbotNewSuggestionRisk.text = getString(R.string.chatbot_new_draft_from_document)
         chatbotNewSuggestions.isVisible = state.isContractDraftingEnabled
         chatbotNewStateDescription.setText(if (state.isContractDraftingEnabled) R.string.chatbot_new_chat_description else R.string.chatbot_new_chat_question_description)
-        if (messageAdapter.currentList != state.messages) {
-            messageAdapter.submitList(state.messages) {
-                if (state.messages.isNotEmpty()) chatbotMessages.scrollToPosition(state.messages.lastIndex)
+        val shownMessages = if (state.isAnswerTyping) state.messages + typingMessage else state.messages
+        if (messageAdapter.currentList != shownMessages) {
+            messageAdapter.submitList(shownMessages) {
+                if (shownMessages.isNotEmpty()) chatbotMessages.scrollToPosition(shownMessages.lastIndex)
             }
         }
     }
@@ -444,6 +445,14 @@ class ChatbotActivity : AppCompatActivity() {
     }
 
     companion object {
+        /** A fixed placeholder, so redrawing while the reply is pending does not restart the dots. */
+        private val typingMessage = com.example.lagallens.presentation.feature.chatbot.contract.ChatbotMessage(
+            id = Long.MIN_VALUE,
+            author = com.example.lagallens.presentation.feature.chatbot.contract.ChatbotMessageAuthor.ASSISTANT,
+            content = "",
+            isTyping = true,
+            createdAtEpochMillis = 0L
+        )
         private const val ARTICLE_MAX_HEIGHT_SHARE = 0.5
         private const val MAX_REQUEST_LINES = 6
         private const val MAX_REQUEST_LENGTH = 160

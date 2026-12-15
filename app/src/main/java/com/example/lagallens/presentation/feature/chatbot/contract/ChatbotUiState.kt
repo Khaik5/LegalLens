@@ -30,7 +30,12 @@ data class ChatbotUiState(
     val isContractDraftingEnabled: Boolean = true,
     /** The legal article opened from an answer's source list; null while none is open. */
     val legalArticle: LegalArticleSheetState? = null
-)
+) {
+    /** A question was sent and its answer has not arrived; a retry and drafting show their own progress instead. */
+    val isAnswerTyping: Boolean
+        get() = isReplyPending && draftGenerationStatus == DraftGenerationStatus.NONE &&
+            messages.none { it.isDraftLoading || it.error?.isRetrying == true }
+}
 
 enum class LegalArticleStatus { LOADING, READY, UNAVAILABLE, FAILED }
 

@@ -48,14 +48,17 @@ class SaveDraftCopyViewModel(application: Application) : AndroidViewModel(applic
         }
     }
 
-    fun setDraft(value: String, savedContent: String, linkedContractId: String?, parentDraftId: String?) {
+    fun setDraft(value: String, savedContent: String, linkedContractId: String?, parentDraftId: String?, title: String? = null) {
         if (ownerSession != app.currentSessionKey()) return
         if (version == value && content == savedContent && contractId == linkedContractId && sourceDraftId == parentDraftId) return
         version = value
         content = savedContent
         contractId = linkedContractId
         sourceDraftId = parentDraftId
-        state.update { it.copy(name = getApplication<Application>().withAppLocale().getString(R.string.draft_default_document_name)) }
+        // Suggest the draft's own name; the generic one only when the draft has none.
+        val name = title?.trim()?.takeIf(String::isNotEmpty)
+            ?: getApplication<Application>().withAppLocale().getString(R.string.draft_default_document_name)
+        state.update { it.copy(name = name) }
     }
 
     fun setName(value: String) { if (ownerSession == app.currentSessionKey()) state.update { it.copy(name = value) } }

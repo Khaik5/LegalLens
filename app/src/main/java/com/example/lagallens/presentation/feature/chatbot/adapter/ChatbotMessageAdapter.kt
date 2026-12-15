@@ -18,6 +18,7 @@ import com.example.lagallens.databinding.ItemChatbotReferenceCardBinding
 import com.example.lagallens.databinding.ItemChatbotUserMessageBinding
 import com.example.lagallens.databinding.ItemChatbotDraftActionBinding
 import com.example.lagallens.databinding.ItemChatbotDraftLoadingBinding
+import com.example.lagallens.databinding.ItemChatbotAssistantTypingBinding
 import com.example.lagallens.presentation.feature.chatbot.contract.ChatbotMessage
 import com.example.lagallens.presentation.feature.chatbot.contract.ChatbotMessageAuthor
 
@@ -29,6 +30,7 @@ class ChatbotMessageAdapter(
     override fun getItemViewType(position: Int): Int = when {
         getItem(position).isDraftAction -> VIEW_TYPE_DRAFT_ACTION
         getItem(position).isDraftLoading -> VIEW_TYPE_DRAFT_LOADING
+        getItem(position).isTyping -> VIEW_TYPE_TYPING
         getItem(position).error != null -> VIEW_TYPE_ASSISTANT_ERROR
         getItem(position).noEvidence != null -> VIEW_TYPE_ASSISTANT_NO_EVIDENCE
         getItem(position).references.isNotEmpty() -> VIEW_TYPE_ASSISTANT_GROUNDED
@@ -40,6 +42,7 @@ class ChatbotMessageAdapter(
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder = when (viewType) {
         VIEW_TYPE_DRAFT_ACTION -> StaticViewHolder(ItemChatbotDraftActionBinding.inflate(LayoutInflater.from(parent.context), parent, false).root)
         VIEW_TYPE_DRAFT_LOADING -> StaticViewHolder(ItemChatbotDraftLoadingBinding.inflate(LayoutInflater.from(parent.context), parent, false).root)
+        VIEW_TYPE_TYPING -> TypingViewHolder(ItemChatbotAssistantTypingBinding.inflate(LayoutInflater.from(parent.context), parent, false))
         VIEW_TYPE_ASSISTANT -> AssistantMessageViewHolder(
             ItemChatbotAssistantMessageBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         )
@@ -83,7 +86,50 @@ class ChatbotMessageAdapter(
         }
     }
 
+    override fun onViewAttachedToWindow(holder: RecyclerView.ViewHolder) {
+        super.onViewAttachedToWindow(holder)
+        (holder as? TypingViewHolder)?.start()
+    }
+
+    override fun onViewDetachedFromWindow(holder: RecyclerView.ViewHolder) {
+        (holder as? TypingViewHolder)?.stop()
+        super.onViewDetachedFromWindow(holder)
+    }
+
     private class StaticViewHolder(view: android.view.View) : RecyclerView.ViewHolder(view)
+
+    /** Three dots that rise in turn, so the user can see the assistant is still working on the answer. */
+    private class TypingViewHolder(binding: ItemChatbotAssistantTypingBinding) : RecyclerView.ViewHolder(binding.root) {
+        private val dots = listOf(binding.chatbotTypingDotFirst, binding.chatbotTypingDotSecond, binding.chatbotTypingDotThird)
+        private var animators: List<android.animation.Animator> = emptyList()
+
+        fun start() {
+            if (animators.isNotEmpty()) return
+            val lift = -itemView.resources.getDimension(R.dimen.dp_4)
+            animators = dots.mapIndexed { index, dot ->
+                android.animation.AnimatorSet().apply {
+                    playTogether(
+                        android.animation.ObjectAnimator.ofFloat(dot, android.view.View.TRANSLATION_Y, 0f, lift).repeating(),
+                        android.animation.ObjectAnimator.ofFloat(dot, android.view.View.ALPHA, TYPING_DIM_ALPHA, 1f).repeating()
+                    )
+                    duration = TYPING_STEP_MS
+                    startDelay = index * TYPING_STAGGER_MS
+                    start()
+                }
+            }
+        }
+
+        fun stop() {
+            animators.forEach { it.cancel() }
+            animators = emptyList()
+            dots.forEach { it.translationY = 0f; it.alpha = 1f }
+        }
+
+        private fun android.animation.ObjectAnimator.repeating() = apply {
+            repeatCount = android.animation.ValueAnimator.INFINITE
+            repeatMode = android.animation.ValueAnimator.REVERSE
+        }
+    }
 
     private class UserMessageViewHolder(
         private val binding: ItemChatbotUserMessageBinding
@@ -194,5 +240,9 @@ class ChatbotMessageAdapter(
         const val VIEW_TYPE_ASSISTANT_ERROR = 6
         const val VIEW_TYPE_DRAFT_ACTION = 7
         const val VIEW_TYPE_DRAFT_LOADING = 8
+        const val VIEW_TYPE_TYPING = 9
+        const val TYPING_STEP_MS = 400L
+        const val TYPING_STAGGER_MS = 150L
+        const val TYPING_DIM_ALPHA = 0.35f
     }
 }

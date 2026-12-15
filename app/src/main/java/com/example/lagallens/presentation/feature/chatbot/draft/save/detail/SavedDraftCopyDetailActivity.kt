@@ -72,6 +72,8 @@ class SavedDraftCopyDetailActivity : DraftSessionActivity() {
                 binding.savedDraftTitle.text = it.title
                 binding.savedDraftWarning.setText(savedDraftWarningRes(it.content))
             }
+            // Opened after the draft loads, so the sheet shows the draft's own name rather than the placeholder.
+            if (intent.getBooleanExtra(EXTRA_OPEN_EXPORT, false)) showExportSheet()
         }
         binding.savedDraftView.setOnClickListener {
             if (version == ChatbotDraftUiState.APPROVED_AI_VERSION) {
@@ -82,7 +84,6 @@ class SavedDraftCopyDetailActivity : DraftSessionActivity() {
         }
         binding.savedDraftExport.setOnClickListener { showExportSheet() }
         bindSaveAsContract()
-        if (intent.getBooleanExtra(EXTRA_OPEN_EXPORT, false)) binding.root.post { showExportSheet() }
     }
 
     /** Only a real backend can make the contract; the offline demo has nowhere to save one. */

@@ -133,6 +133,8 @@ class OcrResultActivity : com.example.lagallens.presentation.feature.ocr.OcrSess
         } else {
             ocrResultConfidenceLabel.text = state.confidenceLabelRes?.let(::getString) ?: state.confidenceLabel
             ocrResultConfidencePercentage.text = state.confidencePercentage
+            // Text copied from the file has no recognition confidence to show.
+            ocrResultConfidencePercentage.isVisible = !state.isTextLayer
             ocrResultDocument.text = state.documentText.toReadableText()
         }
     }
@@ -151,7 +153,7 @@ class OcrResultActivity : com.example.lagallens.presentation.feature.ocr.OcrSess
             }
             OcrResultUiEffect.NavigateToReview -> {
                 val state = viewModel.uiState.value
-                ocrReviewLauncher.launch(OcrReviewActivity.createIntent(this, state.documentId, state.contractId, state.documentText, state.warnings, state.confidencePercentage))
+                ocrReviewLauncher.launch(OcrReviewActivity.createIntent(this, state.documentId, state.contractId, state.documentText, state.warnings, state.confidencePercentage, state.isTextLayer))
             }
             is OcrResultUiEffect.NavigateToSaved -> {
                 startActivity(

@@ -8,6 +8,7 @@ import com.example.lagallens.domain.repository.AnalysisIdentityRepository
 import com.example.lagallens.domain.repository.AnalysisRepository
 import com.example.lagallens.presentation.feature.analysis.processing.contract.*
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 
@@ -51,6 +52,15 @@ class AnalysisProcessingViewModel(
                     } catch (failure: CancellationException) { throw failure } catch (_: Exception) { resultId = null }
                     onFinished()
                     if (generation != current || owner != event.sessionKey || repository.sessionKey() != event.sessionKey) return@launch
+                    // The job can end while the timeline still shows an early step; the rest are ticked off one by one
+                    // so the screen reaches the last step before the result opens.
+                    if (resultId != null) {
+                        while (_uiState.value.activeStepId <= AnalysisProcessingUiState.LAST_STEP_ID) {
+                            _uiState.update { it.withActiveStep(it.activeStepId + 1) }
+                            delay(STEP_FINISH_DELAY_MS)
+                        }
+                        if (generation != current || repository.sessionKey() != event.sessionKey) return@launch
+                    }
                     val completion = resultId?.let { AnalysisProcessingUiEffect.NavigateToAnalysisResult(event.documentName, event.documentMetadata, it, event.sessionKey) }
                         ?: AnalysisProcessingUiEffect.NavigateToAnalysisFailure(event.documentName, event.documentMetadata, failureCode)
                     _uiState.update { it.copy(completion = completion) }
@@ -58,6 +68,10 @@ class AnalysisProcessingViewModel(
             }
         }
     }
+    private companion object {
+        const val STEP_FINISH_DELAY_MS = 350L
+    }
+
     class Factory(
         private val repository: AnalysisIdentityRepository,
         private val analysis: AnalysisRepository,

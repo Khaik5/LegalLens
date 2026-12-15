@@ -15,7 +15,6 @@ import com.example.lagallens.databinding.ActivityChatbotDraftAiEditBinding
 import com.example.lagallens.presentation.common.utils.applySystemBarInsets
 import com.example.lagallens.presentation.feature.chatbot.draft.contract.ChatbotDraftAiEditStatus
 import com.example.lagallens.presentation.feature.chatbot.draft.contract.ChatbotDraftAiEditUiEvent
-import com.example.lagallens.presentation.feature.chatbot.draft.contract.ChatbotDraftUiState
 import com.example.lagallens.presentation.feature.chatbot.draft.viewmodel.ChatbotDraftAiEditViewModel
 import kotlinx.coroutines.launch
 
@@ -80,17 +79,22 @@ class ChatbotDraftAiEditingActivity : DraftSessionActivity() {
         val loading = state.status == ChatbotDraftAiEditStatus.LOADING
         val error = state.status == ChatbotDraftAiEditStatus.ERROR
         val ready = state.status == ChatbotDraftAiEditStatus.READY
-        draftAiSourceName.text = getString(R.string.chatbot_draft_document_name, ChatbotDraftUiState.DRAFT_VERSION)
+        draftAiSourceName.setText(R.string.chatbot_draft_ai_document_name)
         draftAiRequestCard.text = state.request
-        draftAiSourceBadge.text = getString(R.string.chatbot_draft_ai_source_badge, ChatbotDraftUiState.DRAFT_VERSION)
+        draftAiSourceBadge.setText(R.string.chatbot_draft_ai_source_badge)
         draftAiScope.text = getString(if (state.scope == com.example.lagallens.presentation.feature.chatbot.draft.contract.ChatbotDraftAiEditUiState.WHOLE_CONTRACT_SCOPE) R.string.chatbot_draft_ai_request_label_whole else R.string.chatbot_draft_ai_request_label_selected)
         draftAiLoading.isVisible = loading
         draftAiError.isVisible = error
         if (error) draftAiErrorBody.setText(state.errorMessageRes ?: R.string.chatbot_draft_ai_error_body)
         draftAiReady.isVisible = ready
+        // The AI may find the draft already meets the request; then there is nothing to review or apply.
+        val hasChanges = state.proposal?.hasChanges != false
+        draftAiProposalTitle.setText(if (hasChanges) R.string.chatbot_draft_ai_proposal_title else R.string.chatbot_draft_ai_no_change_title)
+        draftAiProposalChange.setText(if (hasChanges) R.string.chatbot_draft_ai_proposal_change else R.string.chatbot_draft_ai_no_change_body)
+        draftAiProposalNote.setText(if (hasChanges) R.string.chatbot_draft_ai_proposal_note else R.string.chatbot_draft_ai_no_change_note)
         draftAiRetry.isVisible = error
-        draftAiEditRequest.isVisible = error
-        draftAiReview.isVisible = ready
+        draftAiEditRequest.isVisible = error || (ready && !hasChanges)
+        draftAiReview.isVisible = ready && hasChanges
         draftAiReturn.isVisible = error || ready
     }
 

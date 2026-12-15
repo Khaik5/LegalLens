@@ -118,6 +118,7 @@ class OcrResultViewModel(
                             else ocrResult.confidence?.let(::confidenceLabelRes)
                                 ?: R.string.ocr_result_confidence_unavailable.takeIf { ocrResult.confidenceLabel.isNullOrBlank() },
                         confidencePercentage = if (ocrResult?.extraction == OcrExtraction.TEXT_LAYER) "—" else ocrResult?.confidencePercentage ?: "—",
+                        isTextLayer = ocrResult?.extraction == OcrExtraction.TEXT_LAYER,
                         errorMessageRes = null
                     )
                 }

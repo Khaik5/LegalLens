@@ -15,6 +15,11 @@ data class AnalysisProcessingUiState(
         activeStepId = activeStepId,
         steps = processingSteps(activeStepId)
     )
+
+    companion object {
+        /** An active step past this one means every step is done. */
+        const val LAST_STEP_ID = 6
+    }
 }
 
 private fun processingSteps(activeStepId: Int): List<ProcessingTimelineStep> = listOf(

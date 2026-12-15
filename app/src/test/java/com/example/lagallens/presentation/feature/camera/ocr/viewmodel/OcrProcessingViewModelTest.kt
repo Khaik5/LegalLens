@@ -50,7 +50,13 @@ class OcrProcessingViewModelTest {
             assertEquals(4, viewModel.uiState.value.activeStepId)
             assertTrue(effects.isEmpty())
 
+            // Recognition ended: the last step is ticked off and shown before the result opens.
             advanceTimeBy(900L)
+            runCurrent()
+            assertEquals(5, viewModel.uiState.value.activeStepId)
+            assertTrue(effects.isEmpty())
+
+            advanceTimeBy(400L)
             runCurrent()
             assertTrue(effects.single() is OcrProcessingUiEffect.NavigateToOcrResult)
             effectCollection.cancel()

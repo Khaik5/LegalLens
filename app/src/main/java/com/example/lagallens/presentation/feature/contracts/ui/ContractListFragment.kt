@@ -147,7 +147,11 @@ class ContractListFragment : Fragment() {
     }
 
     private fun render(state: ContractListUiState) {
+        // A contract saved elsewhere is inserted above the first row; without this the list keeps the old first row
+        // in place and the new contract stays hidden above the screen.
+        val wasAtTop = !binding.rvContracts.canScrollVertically(-1)
         contractAdapter.submitList(state.contracts) {
+            if (wasAtTop) _binding?.rvContracts?.scrollToPosition(0)
             if (!initialListAnimated && state.contracts.isNotEmpty()) {
                 val list = _binding?.rvContracts ?: return@submitList
                 initialListAnimated = true

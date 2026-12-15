@@ -239,6 +239,7 @@
                 </FrameLayout>
 
                 <TextView
+                    android:id="@+id/draftAiProposalTitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/dp_20"
@@ -250,6 +251,7 @@
                     android:textStyle="bold" />
 
                 <TextView
+                    android:id="@+id/draftAiProposalChange"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/dp_12"
@@ -261,6 +263,7 @@
                     android:textSize="@dimen/sp_14" />
 
                 <TextView
+                    android:id="@+id/draftAiProposalNote"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/dp_24"
